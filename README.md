@@ -1,61 +1,54 @@
-# Idle Clockworks — TacticalPoop Website
+# Idle Clockworks — Multi-Game Studio Website
 
-Static homepage and iOS App Store privacy policy for **TacticalPoop** by **Idle Clockworks** (`idleclockworks.com`), built for free hosting on **GitHub Pages**.
+Static studio homepage, per-game pages, and per-game Privacy Policies for **Idle Clockworks** (`idleclockworks.com`), hosted for free on **GitHub Pages**.
 
-## Files
+## Site Structure
 
-- `index.html` — TacticalPoop & Idle Clockworks homepage + iOS player support & FAQ
-- `privacy.html` — App Store–ready Privacy Policy (available at `https://idleclockworks.com/privacy` and `https://idleclockworks.com/privacy.html`)
-- `styles.css` — Responsive styles matched to the TacticalPoop icon & launch artwork
-- `assets/` — Game app icon, Apple touch icon, and launch screen banner
-- `CNAME` — Custom domain configuration (`idleclockworks.com`) for GitHub Pages
-- `.nojekyll` — Disables Jekyll builds for fast, direct static hosting
+```text
+.
+├── index.html                           # Idle Clockworks studio homepage + games catalog
+├── privacy.html                         # Privacy Policies Hub (lists all games)
+├── styles.css                           # Shared responsive stylesheet
+├── CNAME                                # Custom domain (idleclockworks.com)
+├── .nojekyll                            # Direct static hosting on GitHub Pages
+├── assets/
+│   └── tacticalpoop/                    # Per-game images (app-icon, hero-banner, touch icon)
+└── games/
+    └── tacticalpoop/
+        ├── index.html                   # https://idleclockworks.com/games/tacticalpoop/
+        └── privacy/
+            └── index.html               # https://idleclockworks.com/games/tacticalpoop/privacy/
+```
 
-## Before You Submit to the App Store
+## App Store Connect URLs (TacticalPoop)
 
-1. **Support Email:** Search for `support@idleclockworks.com` in `index.html` and `privacy.html` and replace it if you use a different inbox (for example, a Gmail address or Cloudflare Email Routing forwarded address).
-2. **App Store Link:** Once your app listing is live, update the primary button `href` in `index.html` (marked with `TODO`) to your Apple App Store URL.
-3. **Third-Party SDK Check:** If TacticalPoop uses ads (AdMob, Unity Ads), analytics (Firebase), or Apple Game Center, update **Section 2D** in `privacy.html` so it matches your App Store Connect **App Privacy** questionnaire.
+- **Privacy Policy URL:** `https://idleclockworks.com/games/tacticalpoop/privacy/`
+- **Support URL:** `https://idleclockworks.com/games/tacticalpoop/#support` (or `https://idleclockworks.com/#support`)
+- **Marketing URL (optional):** `https://idleclockworks.com/games/tacticalpoop/`
+
+## How to Add a New Game
+
+1. **Add artwork:** Create `assets/<game-slug>/` with `app-icon.jpg` and `hero-banner.jpg`.
+2. **Create game & privacy pages:** Copy `games/tacticalpoop/` to `games/<game-slug>/` and update:
+   - `games/<game-slug>/index.html` (game title, description, store links, artwork)
+   - `games/<game-slug>/privacy/index.html` (effective date, SDKs/ads/cloud saves specific to that game)
+3. **Link it from the studio pages:**
+   - Add a new `<article class="game-card">` in `index.html` under `#games`.
+   - Add a new `<article class="policy-card">` in `privacy.html`.
+4. **Publish:**
+   ```bash
+   git add .
+   git commit -m "Add <Game Name> page and privacy policy"
+   git push
+   ```
+
+Your new game's Privacy Policy will automatically be live at:
+`https://idleclockworks.com/games/<game-slug>/privacy/`
 
 ## Local Preview
-
-Run a local server from this folder:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then visit `http://localhost:8000` and `http://localhost:8000/privacy.html`.
-
-## Deploying to GitHub Pages
-
-```bash
-git init -b main
-git add .
-git commit -m "Initial TacticalPoop website and privacy policy"
-git remote add origin https://github.com/<YOUR-USERNAME>/<YOUR-REPO>.git
-git push -u origin main
-```
-
-Then in your GitHub repository:
-1. Open **Settings → Pages**.
-2. Under **Build and deployment**, set **Source** to **Deploy from a branch**, select `main` and `/ (root)`, and click **Save**.
-3. Under **Custom domain**, confirm `idleclockworks.com` is set, then check **Enforce HTTPS** once DNS finishes propagating.
-
-## DNS Records at Your Domain Registrar
-
-Point `idleclockworks.com` to GitHub Pages by adding these DNS records:
-
-| Type | Host / Name | Value |
-| --- | --- | --- |
-| `A` | `@` | `185.199.108.153` |
-| `A` | `@` | `185.199.109.153` |
-| `A` | `@` | `185.199.110.153` |
-| `A` | `@` | `185.199.111.153` |
-| `CNAME` | `www` | `<YOUR-USERNAME>.github.io` |
-
-## App Store Connect URLs
-
-- **Privacy Policy URL:** `https://idleclockworks.com/privacy`
-- **Support URL:** `https://idleclockworks.com/#support`
-- **Marketing URL (optional):** `https://idleclockworks.com/`
+Then visit `http://localhost:8000`.

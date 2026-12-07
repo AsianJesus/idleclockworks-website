@@ -793,6 +793,175 @@ a:hover {
   color: var(--ink);
 }
 
+.policy-paper--spaced {
+  margin-top: 2rem;
+}
+
+/* ==========================================================================
+   Multi-Game Catalog Cards & Privacy Hub
+   ========================================================================== */
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.5rem;
+}
+
+.game-card {
+  container-type: inline-size;
+  background: var(--surface-card);
+  border: var(--border-thick);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+}
+
+.game-card__banner {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-bottom: var(--border-thick);
+}
+
+.game-card__upcoming-art {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+  font-size: 3.25rem;
+  border-bottom: var(--border-thick);
+  background:
+    repeating-conic-gradient(
+      from 0deg,
+      rgba(255, 255, 255, 0.14) 0deg 14deg,
+      transparent 14deg 28deg
+    ),
+    linear-gradient(135deg, var(--purple-deep) 0%, var(--purple-main) 100%);
+}
+
+.game-card__body {
+  padding: 1.35rem 1.45rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  flex: 1;
+}
+
+.game-card__header {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.game-card__icon {
+  width: 56px;
+  height: 56px;
+}
+
+.game-card__tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--purple-deep);
+}
+
+.game-card__body h3 {
+  margin: 0.1rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  line-height: 1.15;
+}
+
+.game-card__body p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.game-card__actions {
+  margin-top: auto;
+  padding-top: 0.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.policy-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.policy-card {
+  background: var(--surface-card);
+  border: var(--border-thick);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.35rem;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.policy-card__left {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+}
+
+.policy-card__icon {
+  width: 54px;
+  height: 54px;
+}
+
+.policy-card h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1.15;
+}
+
+.policy-card p {
+  margin: 0.15rem 0 0;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  font-weight: 700;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 0.5rem;
+}
+
+.breadcrumb a {
+  color: var(--yellow-main);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+  color: #ffffff;
+}
+
+.link-on-dark {
+  color: var(--yellow-main);
+  font-weight: 800;
+}
+
+.link-on-dark:hover {
+  color: #ffffff;
+}
+
 /* ==========================================================================
    Footer
    ========================================================================== */
