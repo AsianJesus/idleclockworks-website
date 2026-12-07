@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy Policies — Idle Clockworks</title>
+  <title>Privacy Policy — Idle Clockworks</title>
   <meta name="description" content="Privacy Policies for all games published by Idle Clockworks (idleclockworks.com), including TacticalPoop.">
 
   <link rel="icon" type="image/png" href="./assets/tacticalpoop/apple-touch-icon.png">
@@ -51,42 +51,71 @@
       <div class="container--narrow">
         <span class="hero-eyebrow">Idle Clockworks Legal</span>
         <h1>Privacy Policy</h1>
-        <p>Select a game below to view its privacy policy.</p>
+        <p>Select a game from the menu below to view its privacy policy.</p>
       </div>
     </section>
 
     <div class="policy-shell">
       <div class="container--narrow">
-        <div class="policy-list">
-          <!-- Game Policy Entry: TacticalPoop (entire card is clickable) -->
-          <a class="policy-card-link" href="./games/tacticalpoop/privacy/index.html">
-            <article class="policy-card">
-              <div class="policy-card__left">
-                <span class="app-icon-frame policy-card__icon" aria-hidden="true">
+        <section class="game-menu-panel" aria-label="Games privacy policy menu">
+          <search class="game-menu-search">
+            <label class="sr-only" for="game-search">Search games</label>
+            <div class="search-pill">
+              <input
+                type="search"
+                id="game-search"
+                name="q"
+                placeholder="Search games..."
+                autocomplete="off"
+              >
+              <svg class="search-pill__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+            </div>
+          </search>
+
+          <ul class="game-menu" id="game-menu-list">
+            <!-- Menu Item: TacticalPoop -->
+            <li class="game-menu__row" data-game-name="tacticalpoop ios mobile arcade">
+              <article class="game-menu-item">
+                <a class="app-icon-frame game-menu-item__thumb" href="./games/tacticalpoop/privacy/index.html" tabindex="-1" aria-hidden="true">
                   <img
                     src="./assets/tacticalpoop/app-icon.jpg"
                     alt=""
                     width="1024"
                     height="1024"
                   >
-                </span>
-                <div>
-                  <h2>TacticalPoop</h2>
-                  <p>iOS &middot; Effective Date: December 4, 2026</p>
-                </div>
-              </div>
-              <span class="btn btn--primary btn--small" aria-hidden="true">
-                View Privacy Policy &rarr;
-              </span>
-            </article>
-          </a>
+                </a>
 
-          <!--
-            TO ADD A NEW GAME'S PRIVACY POLICY:
-            1. Copy games/tacticalpoop/privacy/index.html to games/<your-game-slug>/privacy/index.html
-            2. Duplicate the <a class="policy-card-link"> block above and update the title, date, icon, and href.
-          -->
-        </div>
+                <div class="game-menu-item__content">
+                  <h2>
+                    <a href="./games/tacticalpoop/privacy/index.html">TacticalPoop</a>
+                  </h2>
+                  <p class="game-menu-item__desc">
+                    Blocky arcade comedy for iPhone &amp; iPad. Covers local game save data, Apple Game Center, iCloud sync, and Unity LevelPlay / Unity Ads.
+                  </p>
+                  <div class="game-menu-item__footer">
+                    <span class="game-menu-item__meta">iOS &middot; Dec 4, 2026</span>
+                    <a class="btn btn--primary btn--small" href="./games/tacticalpoop/privacy/index.html">
+                      Privacy Policy
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </li>
+
+            <!--
+              TO ADD ANOTHER GAME TO THIS MENU:
+              1. Copy games/tacticalpoop/privacy/index.html to games/<your-game-slug>/privacy/index.html
+              2. Copy the <li class="game-menu__row">...</li> block above and update the icon, title, description, date, and href.
+            -->
+          </ul>
+
+          <p class="game-menu-empty" id="game-menu-empty" role="status" aria-live="polite" hidden>
+            No games matched your search.
+          </p>
+        </section>
 
         <article class="policy-paper policy-paper--spaced">
           <h2>Website Privacy (idleclockworks.com)</h2>
@@ -129,9 +158,33 @@
         <li><a href="./index.html">Home</a></li>
         <li><a href="./index.html#games">Games</a></li>
         <li><a href="./index.html#support">Support</a></li>
-        <li><a href="./privacy.html">Privacy Policies</a></li>
+        <li><a href="./privacy.html">Privacy Policy</a></li>
       </ul>
     </div>
   </footer>
+
+  <script>
+    const searchInput = document.getElementById("game-search");
+    const menuRows = Array.from(document.querySelectorAll("#game-menu-list .game-menu__row"));
+    const emptyState = document.getElementById("game-menu-empty");
+
+    if (searchInput && menuRows.length > 0) {
+      searchInput.addEventListener("input", () => {
+        const query = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        for (const row of menuRows) {
+          const text = (row.dataset.gameName + " " + row.textContent).toLowerCase();
+          const match = !query || text.includes(query);
+          row.hidden = !match;
+          if (match) visibleCount += 1;
+        }
+
+        if (emptyState) {
+          emptyState.hidden = visibleCount > 0;
+        }
+      });
+    }
+  </script>
 </body>
 </html>
