@@ -40,7 +40,7 @@
           <li><a href="./index.html">Home</a></li>
           <li><a href="./index.html#games">Games</a></li>
           <li><a href="./index.html#support">Support</a></li>
-          <li><a href="./privacy.html" aria-current="page">Privacy Policies</a></li>
+          <li><a href="./privacy.html" aria-current="page">Privacy Policy</a></li>
         </ul>
       </nav>
     </div>
@@ -50,39 +50,41 @@
     <section class="page-hero">
       <div class="container--narrow">
         <span class="hero-eyebrow">Idle Clockworks Legal</span>
-        <h1>Privacy Policies</h1>
-        <p>Select a game below to read its dedicated privacy policy.</p>
+        <h1>Privacy Policy</h1>
+        <p>Select a game below to view its privacy policy.</p>
       </div>
     </section>
 
     <div class="policy-shell">
       <div class="container--narrow">
         <div class="policy-list">
-          <!-- Game Policy Entry: TacticalPoop -->
-          <article class="policy-card">
-            <div class="policy-card__left">
-              <span class="app-icon-frame policy-card__icon" aria-hidden="true">
-                <img
-                  src="./assets/tacticalpoop/app-icon.jpg"
-                  alt=""
-                  width="1024"
-                  height="1024"
-                >
-              </span>
-              <div>
-                <h2>TacticalPoop</h2>
-                <p>iOS &middot; Effective Date: December 4, 2026</p>
+          <!-- Game Policy Entry: TacticalPoop (entire card is clickable) -->
+          <a class="policy-card-link" href="./games/tacticalpoop/privacy/index.html">
+            <article class="policy-card">
+              <div class="policy-card__left">
+                <span class="app-icon-frame policy-card__icon" aria-hidden="true">
+                  <img
+                    src="./assets/tacticalpoop/app-icon.jpg"
+                    alt=""
+                    width="1024"
+                    height="1024"
+                  >
+                </span>
+                <div>
+                  <h2>TacticalPoop</h2>
+                  <p>iOS &middot; Effective Date: December 4, 2026</p>
+                </div>
               </div>
-            </div>
-            <a class="btn btn--primary btn--small" href="./games/tacticalpoop/privacy/index.html">
-              Read Policy
-            </a>
-          </article>
+              <span class="btn btn--primary btn--small" aria-hidden="true">
+                View Privacy Policy &rarr;
+              </span>
+            </article>
+          </a>
 
           <!--
             TO ADD A NEW GAME'S PRIVACY POLICY:
             1. Copy games/tacticalpoop/privacy/index.html to games/<your-game-slug>/privacy/index.html
-            2. Duplicate the <article class="policy-card"> block above and update the title, date, icon, and link.
+            2. Duplicate the <a class="policy-card-link"> block above and update the title, date, icon, and href.
           -->
         </div>
 

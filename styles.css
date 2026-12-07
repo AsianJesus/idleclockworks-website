@@ -894,6 +894,24 @@ a:hover {
   gap: 1rem;
 }
 
+.policy-card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border-radius: var(--radius-md);
+}
+
+.policy-card-link:hover .policy-card {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 var(--ink);
+  background: var(--surface-tint);
+}
+
+.policy-card-link:active .policy-card {
+  transform: translateY(2px);
+  box-shadow: 0 3px 0 var(--ink);
+}
+
 .policy-card {
   background: var(--surface-card);
   border: var(--border-thick);
@@ -905,6 +923,7 @@ a:hover {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
 }
 
 .policy-card__left {
